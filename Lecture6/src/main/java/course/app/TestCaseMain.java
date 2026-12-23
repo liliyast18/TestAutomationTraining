@@ -3,14 +3,18 @@ package course.app;
 import course.model.*;
 
 import java.util.Random;
+
+import course.model.TestSuite;
+import course.model.TestCase;
+
 import course.model.DetailedPrinter;
 import course.model.ResultPrinter;
 import course.model.ShortPrinter;
 
 public class TestCaseMain {
     public static void main(String[] args) {
-       Random random = new Random();
-    TestCase tc1 = new TestCase(1, "Login with valid credentials");
+        Random random = new Random();
+        TestCase tc1 = new TestCase(1, "Login with valid credentials");
         TestCase tc2 = new TestCase(2, "Login with wrong password");
         TestCase tc3 = new TestCase(3, "Logout");
         TestCase tc4 = new TestCase(4, "Reset password");
@@ -19,7 +23,7 @@ public class TestCaseMain {
 //          System.out.println(tc1.getTitle());
 //          System.out.println(tc1.getStatus());
         tc1.setStatus(TestStatus.PASSED);
-  //        System.out.println(tc1.getStatus());
+        //        System.out.println(tc1.getStatus());
         //  tc2.setStatus("DONE");
         tc2.setStatus(TestStatus.FAILED);
         tc3.setStatus(TestStatus.SKIPPED);
@@ -30,7 +34,9 @@ public class TestCaseMain {
             for (TestCase test : tests) {
                 int duration = 100 + random.nextInt(401);
                 System.out.println(printer.format(test) + " - " + duration + "ms");
+
             }
+
 //          System.out.println(tc2.getStatus());
 //          System.out.println(TestCase.getCount());
 //        System.out.println(tc1.describe());
@@ -42,8 +48,8 @@ public class TestCaseMain {
 
         for (TestCase test : tests) {
             switch (test.getStatus()) {
-                case PASSED  -> passed++;
-                case FAILED  -> failed++;
+                case PASSED -> passed++;
+                case FAILED -> failed++;
                 case SKIPPED -> skipped++;
                 case NOT_RUN -> notRun++;
             }
@@ -51,5 +57,20 @@ public class TestCaseMain {
 
         System.out.println("Passed: " + passed + ", Failed: " + failed
                 + ", Skipped: " + skipped + ", Not run: " + notRun);
+        TestSuite suite = new TestSuite();
+        suite.add(tc1);
+        suite.add(tc2);
+        suite.add(tc3);
+
+        System.out.println("Size: " + suite.size());
+        TestCase found = suite.findByTitle("Logout");
+        System.out.println(found != null ? found.describe() : "Not found");
+
+        TestCase missing = suite.findByTitle("Nonexistent");
+        System.out.println(missing);
+
     }
+
+    ;
+
 }
